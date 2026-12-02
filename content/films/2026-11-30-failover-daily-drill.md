@@ -1,7 +1,7 @@
 ---
 slug: "2026-11-30-failover-daily-drill"
 title: "灾备切换（failover）为什么必须天天练——从 Hacker News 当日热帖「If you want failover to work well, use it often」讲起，拆开三件事：备用系统为什么长期不用就悄悄老化、切换之后容量与数据为什么经不起真事、以及把切换塞进日常发版这个解法"
-date: "2026-11-19"
+date: "2026-11-30"
 oneLiner: "一张蓝图上，主环境亮着、备用环境是虚线静置的机柜，机柜里标着「演练次数 0」；镜头推近机柜内部，长连接上打着一个红色的叉。"
 seconds: 113.0
 resolution: "1920x1080"

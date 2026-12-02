@@ -1,7 +1,7 @@
 ---
 slug: "2026-11-28-dart-hera-asteroid-deflection"
 title: "人类第一次撞小行星之后，Hera 回访现场看见了什么 —— 从「每秒不到 12 微米的速度变化」讲到「体育场大小的撞击坑」"
-date: "2026-11-25"
+date: "2026-11-28"
 oneLiner: "撞完之后小行星变成了什么，和它被撞偏了多少一样重要。"
 seconds: 116.1
 resolution: "1920x1080"

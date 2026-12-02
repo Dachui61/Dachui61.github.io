@@ -80,7 +80,14 @@ async function build() {
     const brand = field(brief, '品牌');
     const style = field(brief, '风格');
 
-    const date = brief.match(/(\d{4}-\d{2}-\d{2})/)?.[1] ?? slug.slice(0, 10);
+    // The slug's date is the episode's production date. The brief's first date
+    // is often one quoted inside the content (a post's publish date), so it
+    // cannot be trusted here.
+    const date = slug.slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      console.log(`  ! ${slug}: slug 开头的日期不合法，跳过`);
+      continue;
+    }
     const episode = brief.match(/第\s*(\d+)\s*期/)?.[1];
 
     const secs = spec.match(/(\d+(?:\.\d+)?)\s*秒/)?.[1];
