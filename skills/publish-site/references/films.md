@@ -47,6 +47,21 @@ Release 资源**支持 Range 请求**（`302` 跳转到对象存储后返回 `20
 **巡检脚本给的等待时间要够。** Pagefind 的索引会随内容变大，2.5 秒会读出
 一个还没填完的结果，看起来像"搜索坏了"。
 
+## 发布成功后清本地
+
+`auto-publish.sh` 在**线上验证通过之后**（页面 200 且 release 资源取得到）才删本地文件：
+
+- **删**：母带 `out/final.mp4`、`audio/stems/`、`audio/narration-cache/`、`audio/*.wav` —— 这些都能重新生成，一期约 700 MB。
+- **留**：`brief.md`、`audio/narration.segments.json`、`research/sources.md`、`qa/review_log.md`、`narration/script.json` —— 站点条目是从这些生成的，也是不可再生的。
+
+删掉的量级：一期从 ~700 MB 降到 ~20 MB，十一期合计从 4.4 GB 降到 306 MB。
+
+`--keep-master` 会跳过全部清理。
+
+**为什么不能顺手多删一点**：`sync-films.mjs` 每次运行都会重新生成所有条目。删掉
+`narration.segments.json`，下一次同步就会把已发布的口播稿清空。所以
+`sync-films.mjs` 有一道护栏：**源文件不全时，已发布的条目原样保留，不覆盖。**
+
 ## 内容从哪来
 
 `site/scripts/sync-films.mjs` 从每期的三个地方抽取：

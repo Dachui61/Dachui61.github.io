@@ -94,9 +94,19 @@ async function build() {
     const res = spec.match(/(\d{3,4})\s*[×x]\s*(\d{3,4})/);
     const fps = spec.match(/(\d+)\s*fps/)?.[1];
 
+    // A published episode must never be downgraded. If a source file that
+    // produced the existing entry is gone, keep the entry as it is — rewriting
+    // it would silently drop the transcript and the source list.
+    const segFile = join(ep, 'audio/narration.segments.json');
+    const sourcesFile = join(ep, 'research/sources.md');
+    const outFile = join(OUT, `${slug}.md`);
+    if (existsSync(outFile) && (!existsSync(segFile) || !existsSync(sourcesFile))) {
+      console.log(`  ${slug}  源文件不全，保留已发布的条目不动`);
+      continue;
+    }
+
     // The narration transcript: real audio timings, not estimated from字数.
     let segs = [];
-    const segFile = join(ep, 'audio/narration.segments.json');
     if (existsSync(segFile)) {
       const raw = JSON.parse(await readFile(segFile, 'utf8'));
       segs = (Array.isArray(raw) ? raw : raw.segments ?? []).map((s) => ({
@@ -105,7 +115,6 @@ async function build() {
       }));
     }
 
-    const sourcesFile = join(ep, 'research/sources.md');
     let sources = '';
     if (existsSync(sourcesFile)) {
       const raw = await readFile(sourcesFile, 'utf8');
@@ -165,7 +174,7 @@ async function build() {
       '',
     ].join('\n');
 
-    await writeFile(join(OUT, `${slug}.md`), `${fm}${body}\n`);
+    await writeFile(outFile, `${fm}${body}\n`);
     console.log(`  ${slug}  (${segs.length} 段口播)`);
     n++;
   }
