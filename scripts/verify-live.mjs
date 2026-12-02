@@ -40,7 +40,7 @@ for (const p of ['/llms.txt', '/robots.txt', '/pagefind/pagefind.js', '/en/', '/
 // --- search against the live index ---
 await page.goto(`${BASE}/search/`, { waitUntil: 'networkidle' });
 await page.fill('#search-input', '降级');
-await page.waitForTimeout(2500);
+await page.waitForTimeout(6000); // 索引变大以后 2.5s 不够，会误报「搜索 0 条」
 console.log('live search status :', await page.textContent('#search-status'));
 console.log('live search hits   :', await page.$$eval('#search-results a', (a) => a.length));
 await page.screenshot({ path: `${OUT}/live-search.png` });
