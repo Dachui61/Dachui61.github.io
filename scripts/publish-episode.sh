@@ -97,9 +97,15 @@ node scripts/sync-films.mjs | tail -2
 
 echo "▸ 5/5 提交并推送"
 git add -A
-git commit -q -m "feat(短片): $SLUG
+# 内容与上一次发布完全一致时，git commit 会因为"nothing to commit"返回非零，
+# 把整条发布流程打断（重跑同一期时必然发生）。这里先看暂存区有没有东西。
+if git diff --cached --quiet; then
+  echo "  站点内容没有变化，跳过 commit"
+else
+  git commit -q -m "feat(短片): $SLUG
 
 视频文件放在 $RELEASE_REPO 的 release 里，不进本仓库。"
+fi
 git push origin main
 echo "  已推送，GitHub Actions 会重新部署。"
 
