@@ -24,15 +24,15 @@ poster: "/media/films/2026-12-03-deepinfer-inference-engine-poster.webp"
 - [`00:00`](/films/2026-12-03-deepinfer-inference-engine/#t=0) — DeepSeek 开源的 DeepInfer 不是新模型，是把模型运算翻译成芯片指令的翻译机。
 - [`00:08`](/films/2026-12-03-deepinfer-inference-engine/#t=8.44) — 先看大模型的三层：权重是知识，芯片是肌肉，中间那层推理引擎决定它跑多快。
 - [`00:16`](/films/2026-12-03-deepinfer-inference-engine/#t=16.417) — 英伟达芯片配 CUDA，这套软件栈打磨了近二十年。换卡没有配套引擎，纸面算力再高也变不出速度。
-- [`00:25`](/films/2026-12-03-deepinfer-inference-engine/#t=25.159) — 所以开源引擎，等于把国产卡缺的那层软件补上。
-- [`00:28`](/films/2026-12-03-deepinfer-inference-engine/#t=28.909) — DeepInfer 是 DeepSeek 生产服务在用的推理框架，基于 vLLM 构建，也参考 SGLang 和 TensorRT-LLM。
-- [`00:39`](/films/2026-12-03-deepinfer-inference-engine/#t=39.311) — 它支持英伟达 SM100 GPU 和华为昇腾 950 NPU，昇腾侧需要 CANN 9.3。
-- [`00:46`](/films/2026-12-03-deepinfer-inference-engine/#t=46.858) — 引擎干三件苦活：把模型拆成硬件能吃的算子，把请求排成队列，让权重别来回搬。为此写了一套自研内核。
-- [`00:59`](/films/2026-12-03-deepinfer-inference-engine/#t=59.188) — 最难的是混合专家 MoE：每个词只分给少数几个专家，专家分散在不同卡上，一次推理就是几十上百张卡互传数据。
-- [`01:09`](/films/2026-12-03-deepinfer-inference-engine/#t=69.939) — 注意力是另一个瓶颈。V4.1-Flash 用 CSA2 稀疏注意力，KV 缓存压到每个 token 890 字节。滑动窗口默认只回放最后 140 个 token。
-- [`01:23`](/films/2026-12-03-deepinfer-inference-engine/#t=83.72) — 省算力还有一招：DSpark 先起草几个 token，主模型用置信度决定验不验，草稿长度默认 5 个。
-- [`01:32`](/films/2026-12-03-deepinfer-inference-engine/#t=92.114) — 这次还不含 KV 缓存系统、预填充与解码分离、跨副本负载均衡。发动机开源了，整车还得自己装。
-- [`01:40`](/films/2026-12-03-deepinfer-inference-engine/#t=100.81) — 记住这一句：芯片决定你有多强，引擎决定你有多快。
+- [`00:25`](/films/2026-12-03-deepinfer-inference-engine/#t=25.159) — 所以开源这套引擎，等于给昇腾 950 这类卡补上了缺的那层软件。
+- [`00:31`](/films/2026-12-03-deepinfer-inference-engine/#t=31.463) — DeepInfer 是 DeepSeek 生产服务在用的推理框架，基于 vLLM 构建，也参考 SGLang 和 TensorRT-LLM。
+- [`00:41`](/films/2026-12-03-deepinfer-inference-engine/#t=41.866) — 它支持英伟达 SM100 GPU 和华为昇腾 950 NPU，昇腾侧需要 CANN 9.3。
+- [`00:49`](/films/2026-12-03-deepinfer-inference-engine/#t=49.412) — 引擎干三件苦活：把模型拆成硬件能吃的算子，把请求排成队列，让权重别来回搬。为此写了一套自研内核。
+- [`01:01`](/films/2026-12-03-deepinfer-inference-engine/#t=61.742) — 最难的是混合专家 MoE：每个词只分给少数几个专家，专家分散在不同卡上，一次推理就是几十上百张卡互传数据。
+- [`01:12`](/films/2026-12-03-deepinfer-inference-engine/#t=72.493) — 注意力是另一个瓶颈。V4.1-Flash 用 CSA2 稀疏注意力，KV 缓存压到每个 token 890 字节。滑动窗口默认只回放最后 140 个 token。
+- [`01:26`](/films/2026-12-03-deepinfer-inference-engine/#t=86.274) — 省算力还有一招：DSpark 先起草几个 token，主模型用置信度决定验不验，草稿长度默认 5 个。
+- [`01:34`](/films/2026-12-03-deepinfer-inference-engine/#t=94.668) — 这次还不含 KV 缓存系统、预填充与解码分离、跨副本负载均衡。发动机开源了，整车还得自己装。
+- [`01:43`](/films/2026-12-03-deepinfer-inference-engine/#t=103.364) — 记住这一句：芯片决定你有多强，引擎决定你有多快。
 
 ### 来源清单
 ## 1. DeepInfer 官方仓库与 README（第一手来源）
